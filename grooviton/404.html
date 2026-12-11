@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de" data-destination="https://grooviton.com/">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <title>Weiterleitung - https://grooviton.com/</title>
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=https://grooviton.com/">
+    </noscript>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Avenir Next", "Segoe UI", sans-serif;
+            color: #222325;
+            background: linear-gradient(180deg, #f6efe3, #fdf8f2);
+        }
+
+        main {
+            width: min(640px, 92vw);
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 18px 40px rgba(26, 29, 33, 0.12);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.4rem, 4vw, 1.9rem);
+        }
+
+        p {
+            margin: 8px 0;
+            line-height: 1.6;
+            color: #53565b;
+        }
+
+        a {
+            color: #0d5c63;
+            font-weight: 600;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Weiterleitung</h1>
+        <p>Diese Seite ist umgezogen - du wirst weitergeleitet.</p>
+        <p>This page has moved - you are being redirected.</p>
+        <p><a id="redirect-link" href="https://grooviton.com/">https://grooviton.com/</a></p>
+    </main>
+
+    <!-- Redirect in JavaScript with a meta refresh fallback above for no-JS clients -->
+    <script>
+        (function () {
+            var destination = document.documentElement.getAttribute('data-destination');
+            var target = destination + (window.location.search || '') + (window.location.hash || '');
+            var link = document.getElementById('redirect-link');
+            if (link) {
+                link.href = target;
+                link.textContent = target;
+            }
+            window.location.replace(target);
+        })();
+    </script>
+</body>
+
+</html>

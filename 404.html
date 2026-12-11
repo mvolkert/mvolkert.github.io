@@ -1,20 +1,127 @@
 <!DOCTYPE html>
-<html data-destination="https://dancing-moves.web.app">
+<html lang="de">
 
 <head>
-    <noscript>
-        <meta id="redirect" http-equiv="refresh" content="0; url=https://dancing-moves.web.app">
-    </noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Weiterleitung – Marco Volkert</title>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://mvolkert.github.io/">
+  </noscript>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: #222325;
+      background: linear-gradient(180deg, #f6efe3, #fdf8f2);
+    }
+
+    main {
+      width: min(640px, 92vw);
+      padding: 32px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 18px 40px rgba(26, 29, 33, 0.12);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+    }
+
+    p {
+      margin: 8px 0;
+      line-height: 1.6;
+      color: #53565b;
+    }
+
+    a {
+      color: #0d5c63;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .target {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.92rem;
+    }
+  </style>
 </head>
 
 <body>
-    This page has moved. Redirecting...
+  <main>
+    <h1>Diese Seite gibt es nicht (mehr)</h1>
+    <p>This page is gone – you are being redirected.</p>
+    <p class="target" id="target-text">Weiterleitung zu / Redirecting to:</p>
+    <p><a id="redirect-link" href="https://mvolkert.github.io/">https://mvolkert.github.io/</a></p>
+  </main>
 
-    <!-- Redirect in JavaScript with meta refresh fallback above in noscript -->
-    <script>
-        var destination = document.documentElement.getAttribute('data-destination');
-        window.location.href = destination + (window.location.search || '') + (window.location.hash || '');
-    </script>
+  <!--
+    Legacy paths are mapped to their current home. GitHub Pages only serves this root
+    404.html, so every unknown subpath (e.g. /dancing-moves/dances) ends up here and is
+    forwarded to the matching grooviton.com origin, keeping the remaining path intact.
+  -->
+  <script>
+    (function () {
+      var HOME = 'https://mvolkert.github.io/';
+      var MOVES = 'https://moves.grooviton.com';
+      var C3N1 = 'https://c3n1.grooviton.com';
+      var LABS = 'https://grooviton.com';
+
+      var rules = [
+        { from: '/dancing-moves-privacy', to: MOVES + '/_/privacy', fixed: true },
+        { from: '/dancing-moves', to: MOVES },
+        { from: '/dance-memory', to: MOVES + '/notebook' },
+        { from: '/dancingmoves', to: MOVES },
+        { from: '/dancing-move', to: MOVES },
+        { from: '/dancing-dairy', to: MOVES },
+        { from: '/dancing-tracker', to: MOVES },
+        { from: '/c3n1', to: C3N1 },
+        { from: '/c3n0', to: C3N1 },
+        { from: '/course-companion-community', to: C3N1 },
+        { from: '/course-companion', to: C3N1 },
+        { from: '/course-mate', to: C3N1 },
+        { from: '/grooviton-labs', to: LABS },
+        { from: '/grooviton', to: LABS },
+        { from: '/privacy', to: LABS + '/privacy/', fixed: true },
+        { from: '/datenschutz', to: LABS + '/privacy/', fixed: true },
+        { from: '/terms', to: LABS + '/terms/', fixed: true },
+        { from: '/agb', to: LABS + '/terms/', fixed: true }
+      ];
+
+      var path = window.location.pathname.replace(/\/+$/, '');
+      if (!path) {
+        path = '/';
+      }
+
+      var target = HOME;
+
+      for (var i = 0; i < rules.length; i++) {
+        var rule = rules[i];
+        if (path === rule.from || path.indexOf(rule.from + '/') === 0) {
+          target = rule.fixed ? rule.to : rule.to + (path.slice(rule.from.length) || '/');
+          break;
+        }
+      }
+
+      target += (window.location.search || '') + (window.location.hash || '');
+
+      var link = document.getElementById('redirect-link');
+      if (link) {
+        link.href = target;
+        link.textContent = target;
+      }
+
+      window.location.replace(target);
+    })();
+  </script>
 </body>
 
 </html>
