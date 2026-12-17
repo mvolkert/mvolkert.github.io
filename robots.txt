@@ -1,0 +1,5 @@
+# robots.txt für https://mvolkert.github.io/
+User-agent: *
+Allow: /
+
+Sitemap: https://mvolkert.github.io/sitemap.xml
